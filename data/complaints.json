@@ -1,0 +1,50 @@
+[
+  {
+    "id": "c1",
+    "userId": "u1",
+    "ticketId": "TKT-0001",
+    "category": "Academic",
+    "subject": "Incomplete Syllabus Coverage",
+    "description": "The professor for CS302 has not covered more than 40% of the prescribed syllabus and exams are approaching.",
+    "priority": "High",
+    "anonymous": false,
+    "status": "Resolved",
+    "createdAt": "2025-04-10T09:30:00.000Z"
+  },
+  {
+    "id": "c2",
+    "userId": "u1",
+    "ticketId": "TKT-0002",
+    "category": "Hostel",
+    "subject": "Water Supply Issue in Block-A",
+    "description": "There has been no hot water supply in Block-A hostel for the past 2 weeks. The issue persists despite repeated verbal complaints.",
+    "priority": "Medium",
+    "anonymous": false,
+    "status": "In Progress",
+    "createdAt": "2025-04-18T11:00:00.000Z"
+  },
+  {
+    "id": "c3",
+    "userId": "u2",
+    "ticketId": "TKT-0003",
+    "category": "Transport",
+    "subject": "Bus Route 3 Frequently Delayed",
+    "description": "The university bus on route 3 is delayed by 30–45 minutes almost every day, causing students to miss their first lecture.",
+    "priority": "Medium",
+    "anonymous": true,
+    "status": "Resolved",
+    "createdAt": "2025-04-05T08:00:00.000Z"
+  },
+  {
+    "id": "mp1ir5fcm2ht",
+    "ticketId": "TKT-0004",
+    "userId": "u1",
+    "category": "Transport",
+    "priority": "Medium",
+    "subject": "Parking Vehicles",
+    "description": "A lot of inapproprite parking of vehicles outside of hostel making entry blocked!",
+    "anonymous": false,
+    "status": "Open",
+    "createdAt": "2026-05-11T18:12:14.520Z"
+  }
+]

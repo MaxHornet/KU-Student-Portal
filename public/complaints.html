@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Complaints — KU Student Portal</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div><div class="logo-text"><div class="u-name">KU Student Portal</div><div class="u-sub">Kaziranga University</div></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><span class="ni"><i class="fa-solid fa-gauge"></i></span> Dashboard</a>
+      <a href="attendance.html" class="nav-item"><span class="ni"><i class="fa-solid fa-calendar-check"></i></span> Attendance</a>
+      <div class="nav-label">Reports</div>
+      <a href="complaints.html" class="nav-item active"><span class="ni"><i class="fa-solid fa-bullhorn"></i></span> Complaints</a>
+      <a href="lostfound.html" class="nav-item"><span class="ni"><i class="fa-solid fa-magnifying-glass"></i></span> Lost & Found</a>
+      <div class="nav-label">Account</div>
+      <a href="profile.html" class="nav-item"><span class="ni"><i class="fa-solid fa-user-circle"></i></span> My Profile</a>
+    </nav>
+    <div class="sidebar-footer"><div class="user-mini"><div class="avatar-mini" id="sidebar-avatar">?</div><div><div class="user-mini-name" id="sidebar-name">Loading…</div><div class="user-mini-roll" id="sidebar-roll"></div></div><button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button></div></div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-title"><span>Complaints</span> Center</div>
+      <div class="topbar-actions">
+        <div class="topbar-date" id="topbar-date"></div>
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()"></button>
+      </div>
+    </div>
+    <div class="page-body">
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div><h1>📣 <span>Complaints</span> & Reports</h1><p>Raise, track, and manage your university complaints</p></div>
+        <button class="btn btn-primary" onclick="openNewModal()"><i class="fa-solid fa-plus"></i> New Complaint</button>
+      </div>
+
+      <!-- Filters -->
+      <div class="search-bar fade-up">
+        <input class="form-control" id="search-input" placeholder="Search complaints…" oninput="renderComplaints()">
+        <select class="form-control" id="filter-status" style="max-width:160px" onchange="renderComplaints()">
+          <option value="">All Statuses</option>
+          <option>Open</option><option>In Progress</option><option>Resolved</option>
+        </select>
+        <select class="form-control" id="filter-cat" style="max-width:160px" onchange="renderComplaints()">
+          <option value="">All Categories</option>
+          <option>Academic</option><option>Hostel</option><option>Transport</option>
+          <option>Ragging</option><option>Faculty</option><option>Other</option>
+        </select>
+      </div>
+
+      <!-- Cards -->
+      <div id="complaints-list" class="fade-up fade-up-1">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading…</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- New Complaint Modal -->
+<div class="modal-overlay" id="complaint-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">File a Complaint</div>
+      <button class="modal-close" onclick="closeModal('complaint-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="complaint-form">
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">Category *</label>
+          <select class="form-control" id="c-category" required>
+            <option value="">Select…</option>
+            <option>Academic</option><option>Hostel</option><option>Transport</option>
+            <option>Ragging</option><option>Faculty</option><option>Other</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Priority</label>
+          <select class="form-control" id="c-priority">
+            <option>Low</option><option selected>Medium</option><option>High</option><option>Urgent</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Subject *</label><input class="form-control" id="c-subject" placeholder="Brief title of the complaint" required></div>
+      <div class="form-group"><label class="form-label">Description *</label><textarea class="form-control" id="c-desc" placeholder="Describe the issue in detail…" rows="4" required></textarea></div>
+      <div class="form-group" style="flex-direction:row;align-items:center;gap:10px">
+        <input type="checkbox" id="c-anon" style="width:16px;height:16px;accent-color:var(--clr-primary)">
+        <label for="c-anon" class="form-label mb-0">Submit anonymously</label>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+        <button type="button" class="btn btn-outline" onclick="closeModal('complaint-modal')">Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> Submit</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- View Modal -->
+<div class="modal-overlay" id="view-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Complaint Details</div>
+      <button class="modal-close" onclick="closeModal('view-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div id="view-content"></div>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/mobile.js"></script><script src="js/complaints.js"></script>
+</body></html>

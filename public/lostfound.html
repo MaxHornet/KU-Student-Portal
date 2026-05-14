@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Lost & Found — KU Student Portal</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .lf-tabs{display:flex;gap:8px;margin-bottom:20px;}
+    .lf-tab{padding:8px 20px;border-radius:var(--r-full);border:1px solid var(--border);background:var(--bg-secondary);color:var(--text-2);font-size:13px;font-weight:600;transition:var(--t);}
+    .lf-tab.active-lost{background:rgba(239,68,68,.15);border-color:rgba(239,68,68,.35);color:var(--danger);}
+    .lf-tab.active-found{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.35);color:var(--success);}
+    .lf-tab:not(.active-lost):not(.active-found):hover{border-color:var(--border-h);}
+    .item-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px;}
+    .item-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;transition:var(--t);}
+    .item-card:hover{border-color:var(--border-h);transform:translateY(-2px);box-shadow:var(--shadow-md);}
+    .item-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:10px;}
+    .item-icon{width:46px;height:46px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+    .item-name{font-weight:700;font-size:14.5px;margin-bottom:3px;}
+    .item-desc{font-size:12.5px;color:var(--text-2);line-height:1.5;margin-bottom:10px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+    .item-meta{display:flex;flex-wrap:wrap;gap:6px;font-size:11.5px;color:var(--text-3);}
+    .item-meta span{display:flex;align-items:center;gap:4px;}
+    .item-actions{display:flex;gap:6px;margin-top:12px;padding-top:12px;border-top:1px solid var(--border);}
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <aside class="sidebar">
+    <div class="sidebar-logo"><div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div><div class="logo-text"><div class="u-name">KU Student Portal</div><div class="u-sub">Kaziranga University</div></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a href="dashboard.html" class="nav-item"><span class="ni"><i class="fa-solid fa-gauge"></i></span> Dashboard</a>
+      <a href="attendance.html" class="nav-item"><span class="ni"><i class="fa-solid fa-calendar-check"></i></span> Attendance</a>
+      <div class="nav-label">Reports</div>
+      <a href="complaints.html" class="nav-item"><span class="ni"><i class="fa-solid fa-bullhorn"></i></span> Complaints</a>
+      <a href="lostfound.html" class="nav-item active"><span class="ni"><i class="fa-solid fa-magnifying-glass"></i></span> Lost & Found</a>
+      <div class="nav-label">Account</div>
+      <a href="profile.html" class="nav-item"><span class="ni"><i class="fa-solid fa-user-circle"></i></span> My Profile</a>
+    </nav>
+    <div class="sidebar-footer"><div class="user-mini"><div class="avatar-mini" id="sidebar-avatar">?</div><div><div class="user-mini-name" id="sidebar-name">Loading…</div><div class="user-mini-roll" id="sidebar-roll"></div></div><button class="logout-btn" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i></button></div></div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-title"><span>Lost & Found</span> Board</div>
+      <div class="topbar-actions">
+        <div class="topbar-date" id="topbar-date"></div>
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()"></button>
+      </div>
+    </div>
+    <div class="page-body">
+      <div class="page-header" style="display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:12px">
+        <div><h1>🔍 <span>Lost & Found</span> Board</h1><p>Report lost items or post things you've found on campus</p></div>
+        <div style="display:flex;gap:8px">
+          <button class="btn btn-danger" onclick="openItemModal('lost')"><i class="fa-solid fa-triangle-exclamation"></i> Report Lost</button>
+          <button class="btn btn-success" onclick="openItemModal('found')"><i class="fa-solid fa-hand-holding-heart"></i> Report Found</button>
+        </div>
+      </div>
+
+      <!-- Type Filter Tabs -->
+      <div class="lf-tabs fade-up">
+        <button class="lf-tab active-lost" id="tab-all" onclick="setFilter('all',this)">All Items</button>
+        <button class="lf-tab" id="tab-lost" onclick="setFilter('lost',this)"><i class="fa-solid fa-triangle-exclamation"></i> Lost</button>
+        <button class="lf-tab" id="tab-found" onclick="setFilter('found',this)"><i class="fa-solid fa-hand-holding-heart"></i> Found</button>
+        <button class="lf-tab" id="tab-mine" onclick="setFilter('mine',this)"><i class="fa-solid fa-user"></i> My Posts</button>
+      </div>
+
+      <!-- Search -->
+      <div class="search-bar fade-up fade-up-1">
+        <input class="form-control" id="lf-search" placeholder="Search items, locations…" oninput="renderItems()">
+        <select class="form-control" id="lf-cat" style="max-width:180px" onchange="renderItems()">
+          <option value="">All Categories</option>
+          <option>Books</option><option>Electronics</option><option>Accessories</option>
+          <option>Bags</option><option>ID Card</option><option>Clothing</option><option>Other</option>
+        </select>
+      </div>
+
+      <div id="items-grid" class="item-grid fade-up fade-up-2">
+        <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading…</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Post Item Modal -->
+<div class="modal-overlay" id="item-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="item-modal-title">Report Lost Item</div>
+      <button class="modal-close" onclick="closeModal('item-modal')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <form id="item-form">
+      <input type="hidden" id="item-type">
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Item Name *</label><input class="form-control" id="item-name" placeholder="e.g. Black Wallet" required></div>
+        <div class="form-group">
+          <label class="form-label">Category</label>
+          <select class="form-control" id="item-cat">
+            <option>Books</option><option>Electronics</option><option>Accessories</option>
+            <option>Bags</option><option>ID Card</option><option>Clothing</option><option>Other</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Description *</label><textarea class="form-control" id="item-desc" placeholder="Describe the item clearly…" rows="3" required></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Location *</label><input class="form-control" id="item-location" placeholder="e.g. Main Canteen, Library" required></div>
+        <div class="form-group"><label class="form-label">Date</label><input class="form-control" type="date" id="item-date"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Contact Number *</label><input class="form-control" id="item-contact" placeholder="Your phone number" required></div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:8px">
+        <button type="button" class="btn btn-outline" onclick="closeModal('item-modal')">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="item-submit-btn"><i class="fa-solid fa-paper-plane"></i> Post</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<script src="js/api.js"></script><script src="js/auth.js"></script><script src="js/mobile.js"></script><script src="js/lostfound.js"></script>
+</body></html>

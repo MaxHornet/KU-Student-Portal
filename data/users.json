@@ -1,0 +1,30 @@
+[
+  {
+    "id": "u1",
+    "rollNo": "NU2024001",
+    "password": "student123",
+    "name": "Dayyan Waseem",
+    "branch": "Computer Science & Engineering",
+    "year": "3rd Year",
+    "semester": "6th Semester",
+    "email": "et23bthcs061@kzu.ac.in",
+    "phone": "9876543210",
+    "dob": "2004-12-13",
+    "hostel": "Block-A, Room 204",
+    "avatar": null
+  },
+  {
+    "id": "u2",
+    "rollNo": "NU2024002",
+    "password": "student123",
+    "name": "Priya Borah",
+    "branch": "Electronics & Communication",
+    "year": "2nd Year",
+    "semester": "4th Semester",
+    "email": "priya.borah@nexora.edu.in",
+    "phone": "9123456789",
+    "dob": "2004-08-22",
+    "hostel": "Girls Hostel, Room 115",
+    "avatar": null
+  }
+]

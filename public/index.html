@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Login — KU Student Portal</title>
+  <meta name="description" content="Student login portal for KU Student Portal — Kaziranga University.">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* ── DESKTOP BASE ─────────────────────────────── */
+    body{display:flex;align-items:center;justify-content:center;min-height:100vh;background:var(--bg-base);overflow-x:hidden;}
+    .login-bg{position:fixed;inset:0;z-index:0;overflow:hidden;}
+    .login-bg::before{content:'';position:absolute;width:600px;height:600px;background:radial-gradient(circle,rgba(139,26,26,.35) 0%,transparent 70%);top:-100px;left:-100px;animation:pulse 8s ease-in-out infinite;}
+    .login-bg::after{content:'';position:absolute;width:500px;height:500px;background:radial-gradient(circle,rgba(212,175,55,.12) 0%,transparent 70%);bottom:-80px;right:-80px;animation:pulse 10s ease-in-out infinite reverse;}
+    @keyframes pulse{0%,100%{transform:scale(1);}50%{transform:scale(1.15);}}
+    .grid-dots{position:fixed;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.045) 1px,transparent 1px);background-size:28px 28px;z-index:0;}
+
+    .login-wrapper{position:relative;z-index:1;display:grid;grid-template-columns:1fr 420px;width:100%;max-width:900px;min-height:580px;border-radius:var(--r-xl);overflow:hidden;box-shadow:var(--shadow-lg);border:1px solid var(--border);}
+
+    .login-hero{background:linear-gradient(155deg,#0D0D1C 0%,#1A0808 60%,#2A1010 100%);padding:48px 36px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;}
+    .login-hero::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D4AF37' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");z-index:0;}
+    .hero-content{position:relative;z-index:1;}
+    .hero-logo{display:flex;align-items:center;gap:14px;margin-bottom:40px;}
+    .hero-logo-icon{width:54px;height:54px;background:linear-gradient(135deg,var(--clr-primary),#C02020);border-radius:var(--r-lg);display:flex;align-items:center;justify-content:center;font-size:24px;color:var(--clr-gold);box-shadow:var(--shadow-red);}
+    .hero-logo-text .n1{font-family:var(--font-d);font-size:20px;font-weight:800;color:#fff;}
+    .hero-logo-text .n2{font-size:11px;color:var(--clr-gold);font-weight:600;letter-spacing:2px;text-transform:uppercase;}
+    .hero h2{font-family:var(--font-d);font-size:26px;font-weight:800;color:#fff;line-height:1.3;margin-bottom:12px;}
+    .hero h2 span{color:var(--clr-gold);}
+    .hero p{font-size:13.5px;color:rgba(255,255,255,.55);line-height:1.7;}
+    .hero-features{display:flex;flex-direction:column;gap:12px;margin-top:32px;}
+    .hero-feat{display:flex;align-items:center;gap:12px;font-size:13px;color:rgba(255,255,255,.7);}
+    .hero-feat i{width:28px;height:28px;background:rgba(212,175,55,.12);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;color:var(--clr-gold);font-size:13px;flex-shrink:0;}
+    .hero-badge{position:relative;z-index:1;display:inline-flex;align-items:center;gap:8px;padding:8px 14px;background:rgba(212,175,55,.1);border:1px solid rgba(212,175,55,.2);border-radius:var(--r-full);font-size:11.5px;color:var(--clr-gold);font-weight:600;}
+
+    .login-form-side{background:var(--bg-card);padding:48px 40px;display:flex;flex-direction:column;justify-content:center;}
+    .login-form-side h3{font-family:var(--font-d);font-size:22px;font-weight:800;margin-bottom:4px;}
+    .login-form-side h3 span{color:var(--clr-gold);}
+    .sub{font-size:13px;color:var(--text-2);margin-bottom:28px;}
+    .demo-hint{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--r-md);padding:12px 14px;margin-bottom:20px;font-size:12px;color:var(--text-2);}
+    .demo-hint strong{color:var(--clr-gold);}
+    .login-btn{width:100%;padding:13px;font-size:15px;font-weight:700;margin-top:8px;border-radius:var(--r-md);background:linear-gradient(135deg,var(--clr-primary),var(--clr-primary-h));color:#fff;border:none;transition:var(--t);box-shadow:var(--shadow-red);}
+    .login-btn:hover{opacity:.9;transform:translateY(-1px);}
+    .login-btn:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+    .error-msg{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);border-radius:var(--r-md);padding:10px 14px;font-size:13px;color:var(--danger);display:none;margin-bottom:12px;}
+    .error-msg.show{display:block;}
+    .theme-row{display:flex;justify-content:flex-end;margin-bottom:20px;}
+
+    /* ── MOBILE PANELS (hidden on desktop) ─────── */
+    .m-hero, .m-form { display:none; }
+
+    @media(max-width:700px){
+      body{ overflow:hidden; padding:0; align-items:flex-start; }
+      .login-bg, .grid-dots { display:none; }
+      .login-wrapper { display:none; }
+
+      /* ── Mobile Hero Screen ── */
+      .m-hero{
+        display:flex; flex-direction:column;
+        position:fixed; inset:0; z-index:10;
+        background:linear-gradient(155deg,#0C0C1A 0%,#1C0808 55%,#2A0F0F 100%);
+        padding:0;
+        transition:opacity .3s ease, transform .3s ease;
+      }
+      .m-hero.hiding{ opacity:0; transform:scale(.97); pointer-events:none; }
+
+      /* Dot grid on hero */
+      .m-hero::before{
+        content:''; position:absolute; inset:0; z-index:0;
+        background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);
+        background-size:26px 26px;
+      }
+      /* Glow orb */
+      .m-hero::after{
+        content:''; position:absolute;
+        width:340px; height:340px;
+        background:radial-gradient(circle,rgba(139,26,26,.4) 0%,transparent 70%);
+        top:-80px; right:-80px; z-index:0;
+      }
+
+      .m-hero-topbar{
+        position:relative; z-index:1;
+        display:flex; align-items:center; justify-content:space-between;
+        padding:16px 20px;
+      }
+      .m-logo-row{ display:flex; align-items:center; gap:10px; }
+      .m-logo-icon{
+        width:38px; height:38px; border-radius:var(--r-md); flex-shrink:0;
+        background:linear-gradient(135deg,var(--clr-primary),#C02020);
+        display:flex; align-items:center; justify-content:center;
+        font-size:17px; color:var(--clr-gold); box-shadow:var(--shadow-red);
+      }
+      .m-logo-name{ font-family:var(--font-d); font-size:13px; font-weight:700; color:#fff; }
+      .m-logo-sub{ font-size:9px; color:var(--clr-gold); text-transform:uppercase; letter-spacing:1.2px; font-weight:600; }
+
+      .m-hero-body{
+        position:relative; z-index:1;
+        flex:1; display:flex; flex-direction:column; justify-content:center;
+        padding:20px 24px 0;
+      }
+      .m-hero-body h2{ font-family:var(--font-d); font-size:30px; font-weight:800; color:#fff; line-height:1.2; margin-bottom:12px; }
+      .m-hero-body h2 span{ color:var(--clr-gold); }
+      .m-hero-body p{ font-size:13.5px; color:rgba(255,255,255,.55); line-height:1.7; margin-bottom:28px; }
+      .m-feat-list{ display:flex; flex-direction:column; gap:14px; }
+      .m-feat{ display:flex; align-items:center; gap:12px; color:rgba(255,255,255,.75); font-size:13.5px; }
+      .m-feat i{
+        width:32px; height:32px; border-radius:var(--r-sm); flex-shrink:0;
+        background:rgba(212,175,55,.1); color:var(--clr-gold); font-size:14px;
+        display:flex; align-items:center; justify-content:center;
+      }
+
+      .m-hero-footer{
+        position:relative; z-index:1;
+        padding:24px;
+      }
+      .m-badge{
+        display:inline-flex; align-items:center; gap:8px;
+        padding:8px 14px; margin-bottom:16px;
+        background:rgba(212,175,55,.1); border:1px solid rgba(212,175,55,.2);
+        border-radius:var(--r-full); font-size:11.5px; color:var(--clr-gold); font-weight:600;
+      }
+      .m-signin-btn{
+        width:100%; padding:15px; border:none; border-radius:var(--r-lg);
+        background:linear-gradient(135deg,var(--clr-primary),var(--clr-primary-h));
+        color:#fff; font-size:16px; font-weight:700;
+        display:flex; align-items:center; justify-content:center; gap:10px;
+        box-shadow:var(--shadow-red); cursor:pointer; transition:var(--t);
+      }
+      .m-signin-btn:hover{ opacity:.9; transform:translateY(-1px); }
+
+      /* ── Mobile Form Panel (slides up) ── */
+      .m-form{
+        display:flex; flex-direction:column;
+        position:fixed; inset:0; z-index:20;
+        background:var(--bg-primary);
+        transform:translateY(100%);
+        transition:transform .4s cubic-bezier(.4,0,.2,1);
+        overflow-y:auto;
+      }
+      .m-form.shown{ transform:translateY(0); }
+
+      .m-form-header{
+        display:flex; align-items:center; gap:12px;
+        padding:14px 20px;
+        background:linear-gradient(135deg,var(--clr-primary),#5A0D0D);
+        border-bottom:1px solid rgba(212,175,55,.2);
+        flex-shrink:0; position:sticky; top:0; z-index:5;
+      }
+      .m-back-btn{
+        width:34px; height:34px; border-radius:var(--r-md); border:none;
+        background:rgba(255,255,255,.12); color:#fff; font-size:15px;
+        display:flex; align-items:center; justify-content:center;
+        cursor:pointer; flex-shrink:0; transition:var(--t);
+      }
+      .m-back-btn:hover{ background:rgba(255,255,255,.22); }
+      .m-form-title{ font-family:var(--font-d); font-size:14px; font-weight:700; color:#fff; flex:1; }
+
+      .m-form-body{ padding:28px 20px 48px; flex:1; }
+      .m-form-body h3{ font-family:var(--font-d); font-size:21px; font-weight:800; margin-bottom:4px; }
+      .m-form-body h3 span{ color:var(--clr-gold); }
+    }
+
+    @media(max-width:380px){
+      .m-hero-body h2{ font-size:26px; }
+      .m-form-body{ padding:20px 16px 40px; }
+    }
+  </style>
+</head>
+<body>
+<!-- Desktop backgrounds -->
+<div class="login-bg"></div>
+<div class="grid-dots"></div>
+
+<!-- ═══ DESKTOP LOGIN WRAPPER ═══════════════════════════ -->
+<div class="login-wrapper fade-up">
+  <div class="login-hero">
+    <div class="hero-content">
+      <div class="hero-logo">
+        <div class="hero-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <div class="hero-logo-text">
+          <div class="n1">KU Student Portal</div>
+          <div class="n2">Kaziranga University</div>
+        </div>
+      </div>
+      <h2>Your Campus.<br><span>Smarter.</span></h2>
+      <p>One place to manage attendance, raise complaints, find lost items, and stay connected with your campus.</p>
+      <div class="hero-features">
+        <div class="hero-feat"><i class="fa-solid fa-calendar-check"></i> Smart Attendance Tracker</div>
+        <div class="hero-feat"><i class="fa-solid fa-magnifying-glass"></i> Lost &amp; Found Board</div>
+        <div class="hero-feat"><i class="fa-solid fa-bullhorn"></i> Complaints &amp; Feedback</div>
+        <div class="hero-feat"><i class="fa-solid fa-chart-line"></i> Dashboard &amp; Analytics</div>
+      </div>
+    </div>
+    <div class="hero-badge"><i class="fa-solid fa-shield-halved"></i> Secure Student Portal • 2025–26</div>
+  </div>
+  <div class="login-form-side">
+    <div class="theme-row">
+      <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle theme"></button>
+    </div>
+    <h3>Welcome <span>Back</span></h3>
+    <p class="sub">Sign in with your university credentials</p>
+    <div class="demo-hint"><strong>Demo:</strong> Roll No: <strong>NU2024001</strong> &nbsp;|&nbsp; Password: <strong>student123</strong></div>
+    <div class="error-msg" id="err-d"><i class="fa-solid fa-triangle-exclamation"></i> <span id="err-d-txt"></span></div>
+    <form id="form-desktop" autocomplete="off">
+      <div class="form-group"><label class="form-label" for="d-roll">Roll Number</label><input class="form-control" id="d-roll" type="text" placeholder="e.g. NU2024001" required></div>
+      <div class="form-group"><label class="form-label" for="d-pass">Password</label><input class="form-control" id="d-pass" type="password" placeholder="Enter your password" required></div>
+      <button class="login-btn btn" id="d-btn" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══ MOBILE: HERO SCREEN ══════════════════════════════ -->
+<div class="m-hero" id="m-hero">
+  <div class="m-hero-topbar">
+    <div class="m-logo-row">
+      <div class="m-logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div>
+        <div class="m-logo-name">KU Student Portal</div>
+        <div class="m-logo-sub">Kaziranga University</div>
+      </div>
+    </div>
+    <button class="theme-toggle" id="theme-toggle-hero" onclick="toggleTheme()" style="width:34px;height:34px;font-size:14px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;"></button>
+  </div>
+
+  <div class="m-hero-body">
+    <h2>Your Campus.<br><span>Smarter.</span></h2>
+    <p>One place to manage attendance, raise complaints, find lost items, and stay connected with your campus.</p>
+    <div class="m-feat-list">
+      <div class="m-feat"><i class="fa-solid fa-calendar-check"></i> Smart Attendance Tracker</div>
+      <div class="m-feat"><i class="fa-solid fa-magnifying-glass"></i> Lost &amp; Found Board</div>
+      <div class="m-feat"><i class="fa-solid fa-bullhorn"></i> Complaints &amp; Feedback</div>
+      <div class="m-feat"><i class="fa-solid fa-chart-line"></i> Dashboard &amp; Analytics</div>
+    </div>
+  </div>
+
+  <div class="m-hero-footer">
+    <div class="m-badge"><i class="fa-solid fa-shield-halved"></i> Secure Student Portal • 2025–26</div>
+    <button class="m-signin-btn" onclick="showMobileForm()">
+      <i class="fa-solid fa-right-to-bracket"></i> Sign In to Portal
+    </button>
+  </div>
+</div>
+
+<!-- ═══ MOBILE: FORM PANEL (slides up) ═══════════════════ -->
+<div class="m-form" id="m-form">
+  <div class="m-form-header">
+    <button class="m-back-btn" onclick="hideMobileForm()" title="Back"><i class="fa-solid fa-arrow-left"></i></button>
+    <div class="m-form-title">Sign In</div>
+    <button class="theme-toggle" id="theme-toggle-form" onclick="toggleTheme()" style="width:34px;height:34px;font-size:14px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#fff;"></button>
+  </div>
+  <div class="m-form-body">
+    <h3>Welcome <span>Back</span></h3>
+    <p class="sub">Sign in with your university credentials</p>
+    <div class="demo-hint"><strong>Demo:</strong> Roll No: <strong>NU2024001</strong> &nbsp;|&nbsp; Password: <strong>student123</strong></div>
+    <div class="error-msg" id="err-m"><i class="fa-solid fa-triangle-exclamation"></i> <span id="err-m-txt"></span></div>
+    <form id="form-mobile" autocomplete="off">
+      <div class="form-group"><label class="form-label" for="m-roll">Roll Number</label><input class="form-control" id="m-roll" type="text" placeholder="e.g. NU2024001" required></div>
+      <div class="form-group"><label class="form-label" for="m-pass">Password</label><input class="form-control" id="m-pass" type="password" placeholder="Enter your password" required></div>
+      <button class="login-btn btn" id="m-btn" type="submit"><i class="fa-solid fa-right-to-bracket"></i> Sign In</button>
+    </form>
+  </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script>
+  // Sync theme icon across all 3 toggles
+  function updateThemeIcon(theme) {
+    const icon = theme === 'dark' ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+    ['theme-toggle','theme-toggle-hero','theme-toggle-form'].forEach(id => {
+      const el = document.getElementById(id); if (el) el.innerHTML = icon;
+    });
+  }
+  initTheme();
+  if (getUser()) window.location.href = 'dashboard.html';
+
+  // ── Mobile panel transitions ──────────────────────
+  function showMobileForm() {
+    document.getElementById('m-hero').classList.add('hiding');
+    setTimeout(() => document.getElementById('m-form').classList.add('shown'), 150);
+  }
+  function hideMobileForm() {
+    document.getElementById('m-form').classList.remove('shown');
+    setTimeout(() => document.getElementById('m-hero').classList.remove('hiding'), 300);
+  }
+
+  // ── Shared login handler ──────────────────────────
+  async function doLogin(rollNo, password, btnEl, errDiv, errTxt) {
+    btnEl.disabled = true;
+    btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Signing in…';
+    errDiv.classList.remove('show');
+    try {
+      const res = await API.post('/api/login', { rollNo, password });
+      if (res.success) { setUser(res.user); window.location.href = 'dashboard.html'; }
+    } catch {
+      errTxt.textContent = 'Invalid Roll Number or Password. Please try again.';
+      errDiv.classList.add('show');
+      btnEl.disabled = false;
+      btnEl.innerHTML = '<i class="fa-solid fa-right-to-bracket"></i> Sign In';
+    }
+  }
+
+  document.getElementById('form-desktop').addEventListener('submit', e => {
+    e.preventDefault();
+    doLogin(document.getElementById('d-roll').value.trim(), document.getElementById('d-pass').value,
+      document.getElementById('d-btn'), document.getElementById('err-d'), document.getElementById('err-d-txt'));
+  });
+
+  document.getElementById('form-mobile').addEventListener('submit', e => {
+    e.preventDefault();
+    doLogin(document.getElementById('m-roll').value.trim(), document.getElementById('m-pass').value,
+      document.getElementById('m-btn'), document.getElementById('err-m'), document.getElementById('err-m-txt'));
+  });
+</script>
+</body>
+</html>

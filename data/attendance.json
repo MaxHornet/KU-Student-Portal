@@ -1,0 +1,74 @@
+[
+  {
+    "id": "a1",
+    "userId": "u1",
+    "subject": "Data Structures & Algorithms",
+    "subjectCode": "CS301",
+    "totalClasses": 45,
+    "presentClasses": 39,
+    "createdAt": "2025-01-10T00:00:00.000Z"
+  },
+  {
+    "id": "a2",
+    "userId": "u1",
+    "subject": "Operating Systems",
+    "subjectCode": "CS302",
+    "totalClasses": 38,
+    "presentClasses": 27,
+    "createdAt": "2025-01-10T00:00:00.000Z"
+  },
+  {
+    "id": "a3",
+    "userId": "u1",
+    "subject": "Database Management Systems",
+    "subjectCode": "CS303",
+    "totalClasses": 42,
+    "presentClasses": 38,
+    "createdAt": "2025-01-10T00:00:00.000Z"
+  },
+  {
+    "id": "a4",
+    "userId": "u1",
+    "subject": "Computer Networks",
+    "subjectCode": "CS304",
+    "totalClasses": 37,
+    "presentClasses": 25,
+    "createdAt": "2025-01-10T00:00:00.000Z"
+  },
+  {
+    "id": "a5",
+    "userId": "u1",
+    "subject": "Software Engineering",
+    "subjectCode": "CS305",
+    "totalClasses": 30,
+    "presentClasses": 28,
+    "createdAt": "2025-01-10T00:00:00.000Z"
+  },
+  {
+    "id": "a6",
+    "userId": "u2",
+    "subject": "Signals & Systems",
+    "subjectCode": "EC201",
+    "totalClasses": 36,
+    "presentClasses": 30,
+    "createdAt": "2025-01-10T00:00:00.000Z"
+  },
+  {
+    "id": "a7",
+    "userId": "u2",
+    "subject": "Digital Electronics",
+    "subjectCode": "EC202",
+    "totalClasses": 38,
+    "presentClasses": 32,
+    "createdAt": "2025-01-10T00:00:00.000Z"
+  },
+  {
+    "id": "mp1gsfxyjq1c",
+    "userId": "u1",
+    "subject": "IwT",
+    "subjectCode": "CS990",
+    "presentClasses": 42,
+    "totalClasses": 51,
+    "createdAt": "2026-05-11T17:17:15.574Z"
+  }
+]

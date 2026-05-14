@@ -1,0 +1,44 @@
+[
+  {
+    "id": "l1",
+    "userId": "u1",
+    "type": "lost",
+    "itemName": "Black Leather Wallet",
+    "category": "Accessories",
+    "description": "Black bi-fold leather wallet with NU student ID card, ATM card, and some cash inside. Lost somewhere near the main canteen.",
+    "location": "Main Canteen Area",
+    "date": "2025-05-08",
+    "contact": "9876543210",
+    "reportedBy": "Aarav Sharma",
+    "status": "active",
+    "createdAt": "2025-05-08T13:00:00.000Z"
+  },
+  {
+    "id": "l2",
+    "userId": "u2",
+    "type": "found",
+    "itemName": "Blue Scientific Calculator",
+    "category": "Electronics",
+    "description": "Found a Casio fx-991ES Plus blue calculator on the bench outside the EC lab. No name written on it.",
+    "location": "EC Lab, Block-C",
+    "date": "2025-05-09",
+    "contact": "9123456789",
+    "reportedBy": "Priya Borah",
+    "status": "active",
+    "createdAt": "2025-05-09T10:30:00.000Z"
+  },
+  {
+    "id": "l3",
+    "userId": "u1",
+    "type": "lost",
+    "itemName": "Wireless Earbuds (White)",
+    "category": "Electronics",
+    "description": "Lost white TWS earbuds in a white case. Brand: boAt Airdopes. Last seen in the library reading room.",
+    "location": "Central Library",
+    "date": "2025-05-07",
+    "contact": "9876543210",
+    "reportedBy": "Aarav Sharma",
+    "status": "claimed",
+    "createdAt": "2025-05-07T16:00:00.000Z"
+  }
+]

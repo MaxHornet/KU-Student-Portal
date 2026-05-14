@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title>Dashboard — KU Student Portal</title>
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    .welcome-banner{background:linear-gradient(135deg,var(--clr-primary) 0%,#5A0D0D 100%);border-radius:var(--r-lg);padding:28px 32px;display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;position:relative;overflow:hidden;}
+    .welcome-banner::after{content:'\f19d';font-family:'Font Awesome 6 Free';font-weight:900;position:absolute;right:24px;font-size:90px;color:rgba(255,255,255,.06);}
+    .welcome-banner h2{font-family:var(--font-d);font-size:20px;font-weight:800;color:#fff;}
+    .welcome-banner h2 span{color:var(--clr-gold);}
+    .welcome-banner p{font-size:13px;color:rgba(255,255,255,.65);margin-top:4px;}
+    .welcome-badge{background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.3);border-radius:var(--r-full);padding:6px 16px;font-size:12px;color:var(--clr-gold);font-weight:700;flex-shrink:0;}
+    .quick-actions{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+    @media(max-width:900px){.quick-actions{grid-template-columns:1fr 1fr;}}
+    .qa-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-lg);padding:20px;text-align:center;transition:var(--t);cursor:pointer;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:10px;}
+    .qa-card:hover{border-color:var(--border-h);transform:translateY(-3px);box-shadow:var(--shadow-md);}
+    .qa-icon{width:48px;height:48px;border-radius:var(--r-md);display:flex;align-items:center;justify-content:center;font-size:20px;}
+    .qa-card span{font-size:13px;font-weight:600;color:var(--text-1);}
+    .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+    @media(max-width:800px){.bottom-grid{grid-template-columns:1fr;}}
+    .activity-item{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);}
+    .activity-item:last-child{border-bottom:none;}
+    .act-icon{width:34px;height:34px;border-radius:var(--r-full);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;}
+    .act-text{font-size:13px;line-height:1.5;}
+    .act-time{font-size:11px;color:var(--text-3);margin-top:2px;}
+    .notice-item{padding:12px;border-radius:var(--r-md);background:var(--bg-secondary);margin-bottom:8px;font-size:13px;border-left:3px solid var(--clr-gold);}
+    .notice-item:last-child{margin-bottom:0;}
+    .notice-item .n-title{font-weight:600;margin-bottom:3px;}
+    .notice-item .n-date{font-size:11px;color:var(--text-3);}
+  </style>
+</head>
+<body>
+<div class="app-layout">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+      <div class="logo-text"><div class="u-name">KU Student Portal</div><div class="u-sub">Kaziranga University</div></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-label">Main</div>
+      <a href="dashboard.html" class="nav-item active"><span class="ni"><i class="fa-solid fa-gauge"></i></span> Dashboard</a>
+      <a href="attendance.html" class="nav-item"><span class="ni"><i class="fa-solid fa-calendar-check"></i></span> Attendance</a>
+      <div class="nav-label">Reports</div>
+      <a href="complaints.html" class="nav-item"><span class="ni"><i class="fa-solid fa-bullhorn"></i></span> Complaints</a>
+      <a href="lostfound.html" class="nav-item"><span class="ni"><i class="fa-solid fa-magnifying-glass"></i></span> Lost & Found</a>
+      <div class="nav-label">Account</div>
+      <a href="profile.html" class="nav-item"><span class="ni"><i class="fa-solid fa-user-circle"></i></span> My Profile</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-mini">
+        <div class="avatar-mini" id="sidebar-avatar">?</div>
+        <div><div class="user-mini-name" id="sidebar-name">Loading…</div><div class="user-mini-roll" id="sidebar-roll"></div></div>
+        <button class="logout-btn" onclick="logout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-content">
+    <div class="topbar">
+      <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-title">Good <span id="greeting-word">Morning</span> 👋</div>
+      <div class="topbar-actions">
+        <div class="topbar-date" id="topbar-date"></div>
+        <button class="theme-toggle" id="theme-toggle" onclick="toggleTheme()" title="Toggle Theme"></button>
+      </div>
+    </div>
+
+    <div class="page-body">
+      <!-- Welcome Banner -->
+      <div class="welcome-banner fade-up">
+        <div>
+          <h2>Welcome back, <span id="user-name">Student</span>!</h2>
+          <p id="user-info-line">Loading your profile…</p>
+        </div>
+        <div class="welcome-badge" id="semester-badge">Semester</div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="grid-4 fade-up fade-up-1" id="stat-cards">
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(139,26,26,.15);color:var(--clr-primary)"><i class="fa-solid fa-calendar-check"></i></div>
+          <div class="stat-val" id="stat-attendance">—</div>
+          <div class="stat-label">Overall Attendance</div>
+          <div class="stat-sub" id="stat-att-sub">Loading…</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(59,130,246,.12);color:var(--info)"><i class="fa-solid fa-book-open"></i></div>
+          <div class="stat-val" id="stat-subjects">—</div>
+          <div class="stat-label">Subjects Enrolled</div>
+          <div class="stat-sub" id="stat-subj-sub">This semester</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(245,158,11,.12);color:var(--warning)"><i class="fa-solid fa-bullhorn"></i></div>
+          <div class="stat-val" id="stat-complaints">—</div>
+          <div class="stat-label">Active Complaints</div>
+          <div class="stat-sub" id="stat-comp-sub">Open / In Progress</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon" style="background:rgba(212,175,55,.12);color:var(--clr-gold)"><i class="fa-solid fa-magnifying-glass"></i></div>
+          <div class="stat-val" id="stat-lost">—</div>
+          <div class="stat-label">Lost Items Posted</div>
+          <div class="stat-sub">By you</div>
+        </div>
+      </div>
+
+      <!-- Quick Actions -->
+      <div class="card fade-up fade-up-2" style="margin-top:20px;margin-bottom:20px;">
+        <div class="card-title"><i class="fa-solid fa-bolt"></i> Quick Actions</div>
+        <div class="quick-actions">
+          <a href="attendance.html" class="qa-card">
+            <div class="qa-icon" style="background:rgba(139,26,26,.15);color:var(--clr-primary)"><i class="fa-solid fa-plus"></i></div>
+            <span>Mark Attendance</span>
+          </a>
+          <a href="complaints.html" class="qa-card">
+            <div class="qa-icon" style="background:rgba(245,158,11,.12);color:var(--warning)"><i class="fa-solid fa-file-pen"></i></div>
+            <span>File Complaint</span>
+          </a>
+          <a href="lostfound.html" class="qa-card">
+            <div class="qa-icon" style="background:rgba(59,130,246,.12);color:var(--info)"><i class="fa-solid fa-search"></i></div>
+            <span>Report Lost Item</span>
+          </a>
+          <a href="profile.html" class="qa-card">
+            <div class="qa-icon" style="background:rgba(34,197,94,.12);color:var(--success)"><i class="fa-solid fa-user-pen"></i></div>
+            <span>Edit Profile</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Bottom Grid -->
+      <div class="bottom-grid fade-up fade-up-3">
+        <!-- Attendance Summary -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-chart-bar"></i> Attendance Summary</div>
+          <div id="att-summary">
+            <div class="empty-state"><i class="fa-solid fa-spinner fa-spin"></i><p>Loading attendance…</p></div>
+          </div>
+        </div>
+
+        <!-- Notices -->
+        <div class="card">
+          <div class="card-title"><i class="fa-solid fa-bell"></i> Campus Notices</div>
+          <div class="notice-item"><div class="n-title">End Semester Examinations Schedule</div><div class="n-date">May 15, 2025 • Academic</div></div>
+          <div class="notice-item"><div class="n-title">Annual Cultural Fest — Nexora Utsav 2025</div><div class="n-date">May 20, 2025 • Events</div></div>
+          <div class="notice-item"><div class="n-title">Library Books Return Deadline</div><div class="n-date">May 12, 2025 • Library</div></div>
+          <div class="notice-item"><div class="n-title">Hostel Clearance Form Submission</div><div class="n-date">May 25, 2025 • Hostel</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sidebar-overlay" id="sidebar-overlay"></div>
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/mobile.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
